@@ -1,0 +1,299 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,enumitem}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Symmetry-locked Navier--Stokes alignment}
+\rhead{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\nrm}[1]{\lVert #1\rVert_F}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\Rm}{\mathcal R_{\mathrm m}}
+\newcommand{\Rf}{\mathcal R_{\mathrm f}}
+\newcommand{\Dm}{D_{\mathrm m}}
+\newcommand{\Df}{D_{\mathrm f}}
+\newcommand{\Piobs}{\mathcal P}
+
+\title{\bfseries Symmetry-Locked Alignment and Dual-Protocol Transfer Thresholds\\[0.2em]in a Periodic 3D Navier--Stokes Family}
+\author{Alexanja Senke\\[0.3em]\small Independent researcher, Schacht-Audorf, Germany\\\small \href{mailto:alexanjagt5s@proton.me}{alexanjagt5s@proton.me}\\\small ORCID: \href{https://orcid.org/0009-0005-7785-9846}{0009-0005-7785-9846}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study a specific question about three-dimensional incompressible Navier--Stokes flow: at a point where Gaussian-filtered stress and strain are perfectly aligned, must this alignment immediately decrease in physical time, and does the initial sign of the pointwise transfer rate depend on how the filter scale is observed? We give an explicit, smooth, divergence-free periodic family for which the normalized alignment equals one over a nonzero physical-time interval at every individually fixed positive filter scale. We define two distinct derivatives of the pointwise transfer: one along the moving heat-parameter path $\tau(t)=T-t$, and the other at fixed $\tau$. Their exact sign thresholds are different functions of $q=e^{-2\nu\tau}$. The moving-path threshold has a unique minimum $5.788127221357525\ldots$ on $(0,1)$, established by a rationally enclosed root and an exact Sturm count; the fixed-scale threshold decreases strictly toward $3$. Consequently, when $3<A/\nu<5.788127\ldots$, the unfiltered strain amplitude initially grows while the moving-path transfer rate decreases for every positive scale, but an analogous all-scale conclusion is false for the fixed-scale rate. All statements concern this explicit family and initial or short physical times; neither global regularity nor finite-time blow-up is addressed.
+\end{abstract}
+\noindent\textbf{Keywords:} Navier--Stokes equations; Gaussian filtering; pointwise transfer; strain--stress alignment; observation protocol; exact threshold.\\
+\textbf{MSC 2020:} 76D05; 35Q30.
+
+\section{Introduction and precise question}
+The mathematical object in this article is a pointwise Gaussian-filtered stress--strain contraction associated with one explicit smooth periodic solution of the three-dimensional incompressible Navier--Stokes equations. This is not an attempt to establish a general regularity criterion or a universal turbulence threshold.
+
+The question is deliberately local and testable. For the initial field in \eqref{eq:initial}, at the spatial point $x_0=0$, we ask:
+\begin{enumerate}[label=(Q\arabic*),leftmargin=*]
+\item For every prescribed $\tau>0$, does the normalized alignment $\chi(0,t,\tau)$ remain equal to $1$ for a nonempty physical-time interval, or is immediate loss of alignment forced by the Navier--Stokes dynamics?
+\item What is the sign at $t=0$ of the derivative of the \emph{pointwise} transfer $\Pi(0,t,\tau)$ when $\tau$ is fixed, versus when $\tau$ follows the path $\tau(t)=T-t$?
+\item Can a regime of increasing unfiltered strain amplitude coexist with decreasing initial transfer along one observation protocol, and what is the exact range of parameters?
+\end{enumerate}
+The difference between the two derivatives is a chain-rule term and is therefore a difference of \emph{measurement protocols}, not a claim that two different Navier--Stokes flows are being compared. Existing studies of filtered stresses, stress--strain geometry, and time-dependent filter widths provide context \cite{carati,ballouz2018,ballouz2020geo,ballouz2020time,leonard}; here we evaluate the quantities exactly for one family rather than postulating a generic closure law.
+
+Section~\ref{sec:setup} defines every observable and the two derivatives. Theorems~\ref{thm:align} and~\ref{thm:threshold} and Corollary~\ref{cor:separation} state the results. Sections~\ref{sec:proofalign}--\ref{sec:proofthreshold} provide their derivations, including a reproducible finite Fourier calculation and a Sturm certificate.
+
+\section{Equations, observables and two differentiation protocols}\label{sec:setup}
+Let $\T^3=(\R/2\pi\mathbb Z)^3$. For viscosity $\nu>0$, consider the unforced, periodic incompressible Navier--Stokes system
+\begin{equation}\label{eq:nse}
+ \partial_t u+(u\cdot\nabla)u+\nabla p=\nu\Delta u,\qquad \nabla\cdot u=0,
+\end{equation}
+with zero-spatial-mean pressure. We use the smooth initial velocity
+\begin{equation}\label{eq:initial}
+ u(x,y,z,0)=u_A(x,y,z):=A\bigl(-\sin x(\cos y+\cos z),\;\cos x\sin y,\;\cos x\sin z\bigr),\quad A>0.
+\end{equation}
+It is divergence-free. Standard periodic local well-posedness yields a unique smooth solution $u(t)$ on some $[0,t_*)$; see \cite{tao}. No claim is made for times beyond this interval.
+
+\begin{definition}[Filter, covariance and pointwise transfer]\label{def:observables}
+For each heat parameter $\tau>0$ and $0\le t<t_*$, let
+\begin{align}
+ H_\tau&:=e^{\nu\tau\Delta}, & U(t,\tau)&:=H_\tau u(t),\\
+ S(t,\tau)&:=\tfrac12\bigl(\nabla U+(\nabla U)^\mathsf T\bigr),&
+ C(t,\tau)&:=H_\tau(u\otimes u)-U\otimes U,\label{eq:cov}\\
+ C^0(t,\tau)&:=C-\tfrac13\tr(C)I,&
+ \Pi(x,t,\tau)&:=-C^0(x,t,\tau):S(x,t,\tau).\label{eq:pi}
+\end{align}
+Here $I$ is the $3\times3$ identity, $X:Y=\tr(X^\mathsf TY)$ is the Frobenius inner product, and $\nrm{X}=\sqrt{X:X}$. The superscript $0$ means the traceless (deviatoric) part, not evaluation at $t=0$. The quantity $\Pi$ is a \emph{pointwise filtered transfer contraction}; it is not a space-integrated flux. Whenever $C^0$ and $S$ are nonzero, define normalized alignment
+\begin{equation}\label{eq:chi}
+ \chi(x,t,\tau):=\frac{-C^0:S}{\nrm{C^0}\,\nrm S}\in[-1,1].
+\end{equation}
+The value $\chi=1$ means maximally favorable alignment under this sign convention.
+\end{definition}
+
+\begin{definition}[Two observation protocols]\label{def:protocol}
+Fix $T>0$ and consider the same initial scale $\tau=T$ at $t=0$. For any sufficiently smooth scalar quantity $F(t,\tau)$, set
+\begin{equation}\label{eq:protocol}
+ \Dm F:=\left.\frac{\dd}{\dd t}F(t,T-t)\right|_{t=0},\qquad
+ \Df F:=\left.\partial_t F(t,\tau)\right|_{(t,\tau)=(0,T)}.
+\end{equation}
+The \emph{moving-path} derivative $\Dm$ follows $\tau(t)=T-t$ for $0\le t<\min\{T,t_*\}$; the \emph{fixed-scale} derivative $\Df$ holds $\tau=T$ constant. Thus, precisely,
+\begin{equation}\label{eq:chain}
+ \Dm F=\Df F-\partial_\tau F(0,T),\qquad
+ \Df F=\Dm F+\partial_\tau F(0,T).
+\end{equation}
+We evaluate all scalar quantities below at the fixed spatial point $0=(0,0,0)$. Write
+\begin{equation}\label{eq:qr}
+ q:=e^{-2\nu T}\in(0,1),\qquad r:=A/\nu>0.
+\end{equation}
+The parameter $r$ is the amplitude-to-viscosity ratio for the chosen $2\pi$-periodic spatial normalization; it is \emph{not} asserted to be a universal critical Reynolds number.
+\end{definition}
+
+\section{Precisely stated results}
+\begin{theorem}[Exact local alignment for each fixed filter]\label{thm:align}
+For the solution of \eqref{eq:nse}--\eqref{eq:initial}, at $x=0$ and for each \emph{individually fixed} $\tau>0$, there exists $\varepsilon_\tau>0$ such that
+\begin{equation}\label{eq:align}
+ \Pi(0,t,\tau)>0,\qquad \chi(0,t,\tau)=1\quad(0\le t<\varepsilon_\tau).
+\end{equation}
+The interval can depend on $\tau$. No lower bound on $\inf_{\tau>0}\varepsilon_\tau$ is asserted.
+\end{theorem}
+
+\begin{lemma}[Kinematic property of saturation]\label{lem:kinematic}
+If $n(t)$ and $m(t)$ are differentiable unit Frobenius-norm tensors, and $\chi(t)=-n(t):m(t)=1$ at $t=t_0$, then $\dot\chi(t_0)=0$. If they are twice differentiable, then
+\begin{equation}\label{eq:second}
+ \left.\frac{\dd^2}{\dd t^2}(1-\chi)\right|_{t_0}=\nrm{\dot n(t_0)+\dot m(t_0)}^2\ge0.
+\end{equation}
+This is an elementary identity, not a claim of a novel general theorem.
+\end{lemma}
+
+\begin{theorem}[Different exact initial transfer thresholds]\label{thm:threshold}
+With the setting of Definitions~\ref{def:observables}--\ref{def:protocol}, let $\Pi_0(t,\tau):=\Pi(0,t,\tau)$ and define
+\begin{equation}\label{eq:polyD}
+ D(q):=2q^4+q^3+12q^2+q+2>0\quad(0<q<1).
+\end{equation}
+Then the signs of the initial transfer derivatives are exactly classified by
+\begin{align}
+ \Dm \Pi_0>0&\quad\Longleftrightarrow\quad r>\Rm(q),&
+ \Rm(q)&:=\frac{6(q^4+2q^3+2q+1)}{q(1-q^2)D(q)},\label{eq:Rm}\\
+ \Df \Pi_0>0&\quad\Longleftrightarrow\quad r>\Rf(q),&
+ \Rf(q)&:=\frac{9(q^2+4q+1)}{qD(q)}.\label{eq:Rf}
+\end{align}
+Equality in either comparison gives zero derivative, and reversing the strict inequality gives a negative derivative.
+
+The moving-path threshold $\Rm$ tends to $+\infty$ at both endpoints and has a unique minimizer $q_*\in(0,1)$, with exact rational enclosures
+\begin{align}
+ 0.63651056784173490941&<q_*<0.63651056784173490942,\label{eq:qbound}\\
+ 5.78812722135752519109224751394&<R_{\min}:=\Rm(q_*)<5.78812722135752519155412626161.\label{eq:rbound}
+\end{align}
+In contrast, $\Rf$ is strictly decreasing, with
+\begin{equation}\label{eq:limits}
+ \lim_{q\downarrow0}\Rf(q)=+\infty,\qquad \lim_{q\uparrow1}\Rf(q)=3.
+\end{equation}
+Consequently, $r<R_{\min}$ gives $\Dm\Pi_0<0$ for every $T>0$; at $r=R_{\min}$ it is nonpositive, with equality only at $q=q_*$; and $r>R_{\min}$ gives a positive moving-path derivative on some open range of scales. For the fixed-scale protocol, $r\le3$ gives $\Df\Pi_0<0$ for every $T>0$, whereas $r>3$ gives $\Df\Pi_0>0$ at all sufficiently small positive $T$.
+\end{theorem}
+
+\begin{corollary}[Strain growth can coexist with moving-path transfer decay]\label{cor:separation}
+For the unfiltered strain-amplitude coefficient $a(t)$ defined by $\nabla u(0,t)=a(t)\operatorname{diag}(-2,1,1)$,
+\begin{equation}\label{eq:adot}
+ \dot a(0)=\frac23 A(A-3\nu).
+\end{equation}
+For every $3<r<R_{\min}$, one has $\dot a(0)>0$ but $\Dm\Pi_0<0$ at \emph{every} initial positive heat scale. This separation refers only to the moving-path rate: $\Df\Pi_0>0$ for sufficiently small positive heat scales in the same regime.
+\end{corollary}
+
+\section{Proof of the alignment theorem}\label{sec:proofalign}
+\subsection{Symmetry and the tensor shapes}
+The velocity field \eqref{eq:initial} is equivariant under reflection in each coordinate axis, with the corresponding vector component reflected, and under interchange of $y$ and $z$ (and of the second and third velocity components). For example, under $x\mapsto-x$, the first component changes sign and the other two do not. These orthogonal torus symmetries commute with \eqref{eq:nse}, and uniqueness preserves them for the local smooth solution. They also commute with $H_\tau$.
+
+At the fixed point $x=0$, reflection parity eliminates the off-diagonal entries of $\nabla u$, $S$ and $C$. Exchange of $y,z$ makes their second and third diagonal entries equal. Incompressibility makes the trace of $\nabla u$, and hence of $S$, zero. There are therefore scalar functions $a(t)$, $b(t,\tau)$ and $d(t,\tau)$ such that
+\begin{align}
+ \nabla u(0,t)&=a(t)\operatorname{diag}(-2,1,1),\label{eq:ashape}\\
+ S(0,t,\tau)&=b(t,\tau)\operatorname{diag}(-2,1,1),\label{eq:bshape}\\
+ C^0(0,t,\tau)&=\frac{d(t,\tau)}3\operatorname{diag}(2,-1,-1).\label{eq:dshape}
+\end{align}
+Indeed $d=C_{11}-C_{22}$ at the origin. Substituting these shapes into \eqref{eq:pi}--\eqref{eq:chi} gives the elementary, exact identities
+\begin{equation}\label{eq:pidb}
+ \Pi_0(t,\tau)=2b(t,\tau)d(t,\tau),\qquad
+ \chi(0,t,\tau)=\operatorname{sgn}\bigl(b(t,\tau)d(t,\tau)\bigr)
+\end{equation}
+whenever $bd\ne0$. This explains why the alignment has a rigid value rather than merely a small angular variation.
+
+\subsection{Finite Fourier evaluation at initial time}
+Every Fourier mode of the initial field has wave-number squared $2$, so $H_\tau u_A=q u_A$ at $t=0$, with $q=e^{-2\nu\tau}$. Differentiating its second component at the origin yields
+\begin{equation}\label{eq:initialb}
+ b(0,\tau)=Aq>0.
+\end{equation}
+Reflection parity also gives $U(0,0,\tau)=0$; hence $C(0,0,\tau)=H_\tau(u_A\otimes u_A)(0)$. The elementary heat identities
+\[
+ H_\tau(\sin^2x)(0)=\frac{1-q^2}{2},\quad
+ H_\tau(\cos^2x)(0)=\frac{1+q^2}{2},\quad
+ H_\tau(\cos y\cos z)(0)=q
+\]
+show, by separation of variables, that
+\begin{align}
+ C_{11}(0,0,\tau)&=\frac{A^2}{2}(1-q^2)(1+q)^2,\label{eq:c11}\\
+ C_{22}(0,0,\tau)&=C_{33}(0,0,\tau)=\frac{A^2}{4}(1-q^2)(1+q^2).\label{eq:c22}
+\end{align}
+Thus
+\begin{align}
+ d(0,\tau)&=\frac{A^2}{4}(1-q^2)(q^2+4q+1)>0,\label{eq:initiald}\\
+ K(0,\tau):=\tfrac12\tr C(0,0,\tau)&=\frac{A^2}{2}(1-q^2)(q^2+q+1),\label{eq:K}\\
+ \Pi_0(0,\tau)&=\frac{A^3q}{2}(1-q^2)(q^2+4q+1)>0.\label{eq:pi0}
+\end{align}
+For each fixed $\tau>0$, smoothness of the local Navier--Stokes solution implies continuity in physical time of $b(t,\tau)$ and $d(t,\tau)$. Their strict positivity at $t=0$ persists on some $[0,\varepsilon_\tau)$, and \eqref{eq:pidb} proves Theorem~\ref{thm:align}. \qed
+
+\begin{proof}[Proof of Lemma~\ref{lem:kinematic}]
+At a saturated state, Cauchy--Schwarz equality gives $n(t_0)=-m(t_0)$. The identity
+$1-\chi(t)=\tfrac12\nrm{n(t)+m(t)}^2$ follows from unit norms. One derivative vanishes at $t_0$ because $n(t_0)+m(t_0)=0$; with two derivatives, the remaining term is exactly \eqref{eq:second}. In particular $\dot\chi(t_0)=0$.\end{proof}
+
+\section{Derivation of the two thresholds}\label{sec:proofthreshold}
+\subsection{The pressure and unfiltered strain derivative}
+The pressure normalization in \eqref{eq:nse} gives
+$-\Delta p(0,\cdot)=\sum_{i,j}\partial_i u_{A,j}\,\partial_j u_{A,i}$ at initial time. Direct trigonometric expansion yields
+\begin{equation}\label{eq:poisson}
+ -\Delta p_A=A^2\bigl(2\cos2x+\cos2y+\cos2z+\cos y\cos z+\cos2x\cos y\cos z\bigr).
+\end{equation}
+The zero-mean solution is therefore explicitly
+\begin{equation}\label{eq:p0}
+ p_A=A^2\left[\frac12\cos2x+\frac14(\cos2y+\cos2z)+\frac12\cos y\cos z+\frac16\cos2x\cos y\cos z\right].
+\end{equation}
+In particular,
+\begin{equation}\label{eq:pressurehess}
+ \nabla^2p_A(0)=A^2\operatorname{diag}\left(-\frac83,-\frac53,-\frac53\right).
+\end{equation}
+Because $u_A(0)=0$, $\nabla u_A(0)=A\operatorname{diag}(-2,1,1)$ and $\Delta\nabla u_A(0)=-2\nabla u_A(0)$, differentiation of \eqref{eq:nse} at the origin gives
+\begin{equation}\label{eq:gradtime}
+ \partial_t\nabla u(0,0)=-\bigl(\nabla u_A(0)\bigr)^2-\nabla^2p_A(0)+\nu\Delta\nabla u_A(0).
+\end{equation}
+Its $(2,2)$ entry is $\tfrac23 A^2-2\nu A=\tfrac23A(A-3\nu)$, proving \eqref{eq:adot}.
+
+\subsection{A reproducible formula for the initial filtered derivatives}
+Put $F_A:=-(u_A\cdot\nabla)u_A-\nabla p_A+\nu\Delta u_A=\partial_tu(0)$. At a \emph{fixed} heat parameter, differentiation of the definitions gives
+\begin{align}
+ \Df b&=\partial_y(H_TF_{A,2})(0),\label{eq:brecipe}\\
+ \Df d&=2\left[H_T(F_{A,1}u_{A,1})(0)-H_T(F_{A,2}u_{A,2})(0)\right].\label{eq:drecipe}
+\end{align}
+For \eqref{eq:drecipe}, use $U(0,0,T)=0$ and the product rule for $H_T(u\otimes u)-U\otimes U$; the two terms differentiating $U\otimes U$ vanish at this point. Equations \eqref{eq:initial}, \eqref{eq:p0}, and \eqref{eq:brecipe}--\eqref{eq:drecipe} form an explicit finite trigonometric recipe: multiply modes, use the Fourier multiplier $e^{-\nu T|k|^2}$, and evaluate at the origin. It yields
+\begin{align}
+ \Df b&=\frac{2Aq}{3}(Aq^2-3\nu),\label{eq:bfixed}\\
+ \Df d&=\frac{A^2(1-q^2)}{3}\left[Aq(q^4+4q^2+1)-3\nu(q^2+4q+1)\right].\label{eq:dfixed}
+\end{align}
+These identities can be checked directly by finite Fourier algebra; the publicly archived scripts reproduce the calculation independently from the initial trigonometric field (see Section~\ref{sec:repro}).
+
+Now $\partial_\tau=-2\nu q\,\partial_q$ on functions of $q$. By \eqref{eq:chain}, \eqref{eq:initialb} and \eqref{eq:initiald},
+\begin{align}
+ \Dm b&=\Df b+2\nu q\,\partial_q(Aq)=\frac23A^2q^3,\label{eq:bmatched}\\
+ \Dm d&=\Df d+2\nu q\,\partial_q\!\left[\frac{A^2}{4}(1-q^2)(q^2+4q+1)\right]\\
+ &=\frac{A^3}{3}q(1-q^2)(q^4+4q^2+1)-\nu A^2(q^4+2q^3+2q+1).\label{eq:dmatched}
+\end{align}
+The factorization $\Pi_0=2bd$ now gives the two \emph{different} initial derivative formulas:
+\begin{align}
+ \Dm\Pi_0
+ &=\frac{A^3q}{3}\left[Aq(1-q^2)D(q)-6\nu(q^4+2q^3+2q+1)\right],\label{eq:pidotm}\\
+ \Df\Pi_0
+ &=\frac{A^3q(1-q^2)}{3}\left[AqD(q)-9\nu(q^2+4q+1)\right].\label{eq:pidotf}
+\end{align}
+All factors outside the square brackets are positive for $A,\nu>0$ and $q\in(0,1)$. Dividing by them proves the two equivalences \eqref{eq:Rm}--\eqref{eq:Rf}. It is essential not to interpret \eqref{eq:pidotm} as a derivative at fixed heat scale.
+
+\subsection{Exact minimization and monotonicity}
+Differentiation of the rational expression \eqref{eq:Rm} and cancellation of positive factors gives
+\begin{equation}\label{eq:Rmp}
+ \Rm'(q)=\frac{12P_{10}(q)}{q^2(1-q^2)^2D(q)^2},
+\end{equation}
+where
+\begin{align}\label{eq:P10}
+P_{10}(q)={}&3q^{10}+9q^9+8q^8+32q^7+17q^6+44q^5\\
+&+29q^4-16q^3-16q^2-q-1.\nonumber
+\end{align}
+An exact Sturm sequence for $P_{10}$ has $5$ sign variations at $0$ and $4$ at $1$, so $P_{10}$ has exactly one real root in $(0,1)$. Since $P_{10}(0)=-1$ and $P_{10}(1)=108$, \eqref{eq:Rmp} makes it the unique minimizer. Direct endpoint behavior of \eqref{eq:Rm} gives $\Rm(q)\to+\infty$ as $q\downarrow0$ or $q\uparrow1$. Exact rational-sign checks at the endpoints of \eqref{eq:qbound}, followed by outward rational interval evaluation of \eqref{eq:Rm}, establish \eqref{eq:rbound}. The precise rational calculations and Sturm replays are available with the public verification code.
+
+For the fixed-scale threshold, direct differentiation gives
+\begin{equation}\label{eq:Rfp}
+ \Rf'(q)=-\frac{18(3q^6+17q^5+17q^4+50q^3+19q^2+q+1)}{q^2D(q)^2}<0\quad (0<q<1).
+\end{equation}
+Every coefficient in the numerator polynomial is positive. The endpoint limits in \eqref{eq:limits} follow directly from \eqref{eq:Rf}. This completes the proof of Theorem~\ref{thm:threshold}. \qed
+
+\begin{proof}[Proof of Corollary~\ref{cor:separation}]
+Equation \eqref{eq:adot} gives $\dot a(0)>0$ exactly when $r>3$. If also $r<R_{\min}$, the minimum property of $\Rm$ yields $r<\Rm(q)$ for every $q\in(0,1)$, so \eqref{eq:pidotm} is negative at every initial heat scale. Because $\inf_{q\in(0,1)}\Rf(q)=3$ and $\Rf(q)\downarrow3$ as $q\uparrow1$, the same $r>3$ exceeds $\Rf(q)$ near $q=1$, proving the stated fixed-scale exception.\end{proof}
+
+\section{Reproducibility, interpretation and limitations}\label{sec:repro}
+\paragraph{Reproducible algebra.}
+The \href{https://github.com/interlink-Bridge/m3r-nov-02-symmetry-locked-navier-stokes}{public GitHub repository} contains two replay scripts in the \path{verification/replay/} folder: \path{independent_symbolic_verification.py} and \path{r2_theorem_line_audit.py}, together with recorded outputs. They check the pressure Hessian, the initial covariance, both protocol derivatives, the Sturm root count and the rational enclosures. The archived public note is available at \href{https://doi.org/10.5281/zenodo.23063122}{DOI: 10.5281/zenodo.23063122}. The present expanded exposition makes the calculations identifiable without relying solely on those scripts. Symbolic checks are not a substitute for external peer review.
+
+\paragraph{Meaning of the result.}
+The exact alignment statement is \emph{per fixed scale}, not uniform across all $\tau>0$. The sign statements concern \emph{initial physical-time derivatives} at one spatial point. The factor $r=A/\nu$ is family- and normalization-specific. The moving path $\tau(t)=T-t$ changes the observation scale and is not the same observable as the fixed-scale flux derivative. This distinction is precisely what separates the two threshold functions.
+
+\paragraph{Non-claims.}
+We prove neither a general lower bound on the duration of alignment, nor a global-in-time transfer bound, nor finite-time singularity, nor regularity of arbitrary three-dimensional solutions. We do not claim that Gaussian filtering, stress--strain geometry, or commutator effects of time-dependent filtering are new. We also make no assertion of worldwide novelty without a comprehensive prior-art audit.
+
+\section*{Statements and Declarations}
+\noindent\textbf{Competing interests.} The author declares no competing interests.\\
+\textbf{Funding.} No external funding was received.\\
+\textbf{Author contributions.} Alexanja Senke is the sole author and takes responsibility for the research and manuscript.\\
+\textbf{Data and code availability.} No experimental or observational data were used. The mathematical input is \eqref{eq:initial}. The public note and verification scripts are available at \href{https://doi.org/10.5281/zenodo.23063122}{Zenodo} and in the \href{https://github.com/interlink-Bridge/m3r-nov-02-symmetry-locked-navier-stokes}{GitHub repository}.\\
+\textbf{AI-assisted research and writing.} OpenAI ChatGPT assisted with exploration, development of symbolic-check workflows and manuscript drafting. The named human author is responsible for the selection of claims, verification, interpretation and final manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{carati} D. Carati, G. S. Winckelmans and H. Jeanmart, On the modelling of the subgrid-scale and filtered-scale stress tensors in large-eddy simulation, \emph{J. Fluid Mech.} \textbf{441} (2001), 119--138. DOI: 10.1017/S0022112001004773.
+\bibitem{taokat} B. Tao, J. Katz and C. Meneveau, Statistical geometry of subgrid-scale stresses determined from holographic particle image velocimetry measurements, \emph{J. Fluid Mech.} \textbf{457} (2002), 35--78. DOI: 10.1017/S0022112001007443.
+\bibitem{ballouz2018} J. G. Ballouz and N. T. Ouellette, Tensor geometry in the turbulent cascade, \emph{J. Fluid Mech.} \textbf{835} (2018), 1048--1064. DOI: 10.1017/jfm.2017.802.
+\bibitem{ballouz2020geo} J. G. Ballouz and N. T. Ouellette, Geometric constraints on energy transfer in the turbulent cascade, \emph{Phys. Rev. Fluids} \textbf{5} (2020), 034603. DOI: 10.1103/PhysRevFluids.5.034603.
+\bibitem{ballouz2020time} J. G. Ballouz, P. L. Johnson and N. T. Ouellette, Temporal dynamics of the alignment of the turbulent stress and strain rate, \emph{Phys. Rev. Fluids} \textbf{5} (2020), 114606. DOI: 10.1103/PhysRevFluids.5.114606.
+\bibitem{johnson} P. L. Johnson, Energy transfer from large to small scales in turbulence by multiscale nonlinear strain and vorticity interactions, \emph{Phys. Rev. Lett.} \textbf{124} (2020), 104501. DOI: 10.1103/PhysRevLett.124.104501.
+\bibitem{leonard} S. Leonard, M. Terracol and P. Sagaut, Commutation error in LES with time-dependent filter width, \emph{Computers \& Fluids} \textbf{36} (2007), 513--519. DOI: 10.1016/j.compfluid.2005.06.010.
+\bibitem{tuteri} F. Tuteri, A. Alexakis and S. Chibbaro, Fluctuations around turbulence models, \emph{J. Fluid Mech.} \textbf{1027} (2026), A39. DOI: 10.1017/jfm.2025.11087.
+\bibitem{tao} T. Tao, Localisation and compactness properties of the Navier--Stokes global regularity problem, \emph{Analysis \& PDE} \textbf{6} (2013), 25--107. DOI: 10.2140/apde.2013.6.25.
+\end{thebibliography}
+\end{document}
