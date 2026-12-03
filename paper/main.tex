@@ -270,7 +270,7 @@ Equation \eqref{eq:adot} gives $\dot a(0)>0$ exactly when $r>3$. If also $r<R_{\
 
 \section{Reproducibility, interpretation and limitations}\label{sec:repro}
 \paragraph{Reproducible algebra.}
-The \href{https://github.com/interlink-Bridge/m3r-nov-02-symmetry-locked-navier-stokes}{public GitHub repository} contains two replay scripts in the \path{verification/replay/} folder: \path{independent_symbolic_verification.py} and \path{r2_theorem_line_audit.py}, together with recorded outputs. They check the pressure Hessian, the initial covariance, both protocol derivatives, the Sturm root count and the rational enclosures. The archived public note is available at \href{https://doi.org/10.5281/zenodo.23063122}{DOI: 10.5281/zenodo.23063122}. The present expanded exposition makes the calculations identifiable without relying solely on those scripts. Symbolic checks are not a substitute for external peer review.
+The \href{https://github.com/interlink-Bridge/Navier-Stokes-equations-and-isolates-a-symmetry-point}{public GitHub repository} contains two replay scripts in the \path{verification/replay/} folder: \path{independent_symbolic_verification.py} and \path{r2_theorem_line_audit.py}, together with recorded outputs. They check the pressure Hessian, the initial covariance, both protocol derivatives, the Sturm root count and the rational enclosures. The archived public note is available at \href{https://doi.org/10.5281/zenodo.23063122}{DOI: 10.5281/zenodo.23063122}. The present expanded exposition makes the calculations identifiable without relying solely on those scripts. Symbolic checks are not a substitute for external peer review.
 
 \paragraph{Meaning of the result.}
 The exact alignment statement is \emph{per fixed scale}, not uniform across all $\tau>0$. The sign statements concern \emph{initial physical-time derivatives} at one spatial point. The factor $r=A/\nu$ is family- and normalization-specific. The moving path $\tau(t)=T-t$ changes the observation scale and is not the same observable as the fixed-scale flux derivative. This distinction is precisely what separates the two threshold functions.
@@ -282,7 +282,7 @@ We prove neither a general lower bound on the duration of alignment, nor a globa
 \noindent\textbf{Competing interests.} The author declares no competing interests.\\
 \textbf{Funding.} No external funding was received.\\
 \textbf{Author contributions.} Alexanja Senke is the sole author and takes responsibility for the research and manuscript.\\
-\textbf{Data and code availability.} No experimental or observational data were used. The mathematical input is \eqref{eq:initial}. The public note and verification scripts are available at \href{https://doi.org/10.5281/zenodo.23063122}{Zenodo} and in the \href{https://github.com/interlink-Bridge/m3r-nov-02-symmetry-locked-navier-stokes}{GitHub repository}.\\
+\textbf{Data and code availability.} No experimental or observational data were used. The mathematical input is \eqref{eq:initial}. The public note and verification scripts are available at \href{https://doi.org/10.5281/zenodo.23063122}{Zenodo} and in the \href{https://github.com/interlink-Bridge/Navier-Stokes-equations-and-isolates-a-symmetry-point}{GitHub repository}.\\
 \textbf{AI-assisted research and writing.} OpenAI ChatGPT assisted with exploration, development of symbolic-check workflows and manuscript drafting. The named human author is responsible for the selection of claims, verification, interpretation and final manuscript.
 
 \begin{thebibliography}{9}
