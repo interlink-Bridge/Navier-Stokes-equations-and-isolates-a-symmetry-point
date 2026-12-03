@@ -1,6 +1,6 @@
 # Review branch admission and tag plan
 
-**Date:** 2026-12-03. **State:** DRAFT / HOLD.
+**Date:** 2026-12-03. **State:** Public pre-release approved by author; final research certification and future v1.1.0 remain HOLD.
 
 ## Existing repository and immutable historical reference
 
@@ -9,21 +9,21 @@
 - Earlier technical note DOI: https://doi.org/10.5281/zenodo.23063122 (**public v1.0 only**).
 - Current draft PR: https://github.com/interlink-Bridge/Navier-Stokes-equations-and-isolates-a-symmetry-point/pull/1
 
-## Intended tag names — not issued yet
+## Tag references — verified and immutable
 
-- `v1.0.0-public`: only if preserving the historical public-PDF commit as a distinct tag is desirable.
-- `v1.1.0-rc1`: tag the **final verified review-candidate commit**, after the complete manuscript and verification files have been synchronized and checked.
+- `v1.0.0-public`: **issued** on the historical PDF commit.
+- `v1.1.0-rc1`: **issued** on the tested exact replay and LaTeX source commit `c1d892b3ebc81148804c58f0a88838e8a785f790`.
 - `v1.1.0`: reserved for a future separately approved release; do not create now.
 
 Tags must reference exact commit SHAs, not branches that may move. No re-tagging of an already published version.
 
-## Outstanding files before RC tag
+## Artifacts and provenance
 
-- `paper/main.pdf` — eight-page revised PDF.
-- `verification/replay/independent_symbolic_verification.py`.
-- `verification/replay/r2_theorem_line_audit.py`.
-- Reproducible outputs and final SHA-256 manifest.
-- Human comparison against the offline complete review package.
+- `paper/main.pdf` — generated from tagged LaTeX by CI and attached to the pre-release, not stored in Git.
+- `verification/replay/independent_symbolic_verification.py` — present in tag and hash-checked.
+- `verification/replay/r2_theorem_line_audit.py` — present in tag and hash-checked.
+- The pre-release workflow generates reproducible test logs and SHA-256 checksums for published assets.
+- The review candidate manuscript is compared to the locally compiled eight-page PDF; GitHub CI independently rebuilds.
 
 ## Admission checklist
 
@@ -33,8 +33,8 @@ Tags must reference exact commit SHAs, not branches that may move. No re-tagging
 - [x] Exact rational-threshold CI test added (this is not full mathematical verification).
 - [x] Draft PR opened, not merged.
 - [x] Both original field-level replays restored byte-identically. The compiled PDF is produced by CI as an artifact, not committed to Git.
-- [ ] CI for final PR head completes both original replays, additional threshold check, and builds PDF artifact successfully.
-- [ ] Compare compiled CI PDF to local source; review licensing and branch content.
-- [ ] Explicit author approval for RC tag and release.
+- [x] CI for final tagged candidate completed both original replays, additional threshold check, and built the PDF artifact.
+- [x] CI PDF extracted text and page count compared with local copy. Copyright notice remains all-rights-reserved, not an open-source license.
+- [x] Explicit author instruction to publish the RC1 GitHub state on 2026-12-03.
 
-**No manuscript is represented as accepted, formally verified, or a proof of global regularity.**
+**Unresolved: Independent external mathematical evaluation and any later journal submission or final v1.1.0 release.** No manuscript is represented as accepted, formally verified, or a proof of global regularity.
