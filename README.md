@@ -1,6 +1,6 @@
 # M3R-NOV-02 — GitHub Review Candidate v1.1.0-rc1
 
- > **Status: public review branch; not a journal acceptance, GitHub Release, or new Zenodo version.**
+> **Status: public review branch; not a journal acceptance, GitHub Release, or new Zenodo version.**
 >
 > This package contains an expanded and reorganized manuscript prepared after editorial feedback requesting a clearer problem statement, defined terminology, and assessable mathematical derivations. It is not peer reviewed, not proof-assistant verified, and not an independent certification of the complete argument.
 
@@ -36,14 +36,21 @@ See [`CLAIM_BOUNDARY.md`](CLAIM_BOUNDARY.md) and [`VERIFICATION_STATUS.md`](VERI
 
 ## Reproducibility
 
-The full locally prepared candidate ZIP includes two exact symbolic replay scripts (the scripts are pending synchronization to this review branch):
+The locally prepared candidate ZIP contains two original symbolic replay scripts, not yet synchronized to this GitHub branch:
 
 - `verification/replay/independent_symbolic_verification.py`
 - `verification/replay/r2_theorem_line_audit.py`
 
 They check selected algebraic components: divergence freedom, the pressure Poisson identity and Hessian, initial covariance, both protocol derivatives, the degree-10 Sturm root count, and rational enclosures. The scripts are inherited unchanged from public v1.0. Their successful execution is **not** a proof-assistant verification or a substitute for checking every logical step of the manuscript.
 
-Local execution logs are included in the offline candidate ZIP. To compile this branch's manuscript, run `latexmk -pdf -interaction=nonstopmode paper/main.tex` (LaTeX distribution required). The complete verification bundle is available via the v1.0 Zenodo DOI and will be synchronized separately.
+The **current branch has an executable exact rational-threshold check**:
+
+```bash
+python -m pip install -r requirements-verification.txt
+make verify
+```
+
+This checks the explicit rational threshold formulas, their derivatives, the exact Sturm count and rational brackets. It does **not** reconstruct all identities from the initial velocity field. Full original replay scripts and execution logs are retained in the locally prepared ZIP. To compile the manuscript: `make pdf` (requires a TeX distribution and latexmk).
 
 ## Version history and DOI
 
@@ -54,13 +61,14 @@ No new Zenodo record or public release has been created by preparing this packag
 ## Repository structure
 
 - `paper/main.tex` — current review-candidate manuscript source.
-- `paper/main.pdf` — locally compiled review copy.
+- `paper/main.pdf` — compiled in the locally prepared review-candidate ZIP; **not yet uploaded to this branch**.
 - `CLAIM_BOUNDARY.md` — current review-scope claims and non-claims.
 - `VERIFICATION_STATUS.md` — what was and was not checked.
-- `verification/replay/` — included in the offline review-candidate ZIP; pending synchronization here.
+- [`verification/check_thresholds.py`](verification/check_thresholds.py) — the new exact, executable threshold-level check.
+- `verification/replay/` — original field-level replay scripts in the locally prepared candidate ZIP; pending synchronization here.
 - `M3R_NOV_02_Public_v1_0_DOI_23063122.pdf` — existing public v1.0 artifact on the default branch.
 - `CITATION.cff` — metadata for this candidate; no DOI assigned.
 - `VERSION_AND_DOI.md` — version/DOI separation.
-- `SHA256_MANIFEST.txt` — integrity manifest for this package (the manifest does not hash itself).
+- `SHA256_MANIFEST.txt` — integrity manifest in the offline candidate ZIP, **not yet uploaded here**. GitHub commit object IDs record the branch's file contents.
 
 Private correspondence, editor letters, unpublished internal M3R branches, protected master manuscripts, and exploratory artifacts are intentionally excluded.
