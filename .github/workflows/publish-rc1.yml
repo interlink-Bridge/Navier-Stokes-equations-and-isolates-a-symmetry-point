@@ -1,0 +1,125 @@
+name: Publish M3R-NOV-02 RC1 pre-release
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-verified-rc:
+    if: github.repository == 'interlink-Bridge/Navier-Stokes-equations-and-isolates-a-symmetry-point'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout the immutable reviewed candidate tag
+        uses: actions/checkout@v4
+        with:
+          ref: v1.1.0-rc1
+          fetch-depth: 0
+
+      - name: Verify the exact immutable tag target
+        shell: bash
+        run: |
+          set -euo pipefail
+          expected=c1d892b3ebc81148804c58f0a88838e8a785f790
+          actual="$(git rev-parse 'refs/tags/v1.1.0-rc1^{commit}')"
+          test "$actual" = "$expected"
+          test "$(git rev-parse HEAD)" = "$expected"
+          echo "TAG_TARGET_VERIFIED=$actual"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-verification.txt
+
+      - name: Install pinned exact algebra dependency
+        run: python -m pip install -r requirements-verification.txt
+
+      - name: Check both archived original replay hashes
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "bf0cf880d549eb398076aac971c28ab2aefdbe24c38db22be455fee05e72f21e  verification/replay/independent_symbolic_verification.py" | sha256sum --check
+          echo "fcc73cfeaf2e101a26a0231cd93e98e6f454f772aa03a24838fe9a2fa839cc11  verification/replay/r2_theorem_line_audit.py" | sha256sum --check
+
+      - name: Run exact replay and threshold checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          python verification/check_thresholds.py > dist/threshold-check.log 2>&1
+          python verification/replay/independent_symbolic_verification.py > dist/dual-protocol.log 2>&1
+          python verification/replay/r2_theorem_line_audit.py > dist/r2-theorem-line.log 2>&1
+          cat dist/threshold-check.log
+          tail -n 4 dist/dual-protocol.log
+          tail -n 4 dist/r2-theorem-line.log
+
+      - name: Install LaTeX toolchain
+        shell: bash
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends latexmk texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended lmodern poppler-utils
+
+      - name: Build and verify eight-page manuscript PDF
+        shell: bash
+        run: |
+          set -euo pipefail
+          (cd paper && latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex)
+          test -s paper/main.pdf
+          pages="$(pdfinfo paper/main.pdf | awk '/^Pages:/ {print $2}')"
+          test "$pages" = "8"
+          cp paper/main.pdf dist/M3R-NOV-02_v1.1.0-rc1_manuscript.pdf
+
+      - name: Package immutable tag and generate checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          git archive --format=zip --output=dist/M3R-NOV-02_v1.1.0-rc1_source.zip v1.1.0-rc1
+          (cd dist && sha256sum M3R-NOV-02_v1.1.0-rc1_manuscript.pdf M3R-NOV-02_v1.1.0-rc1_source.zip threshold-check.log dual-protocol.log r2-theorem-line.log > SHA256SUMS.txt)
+
+      - name: Prepare accurate public review notes
+        shell: bash
+        run: |
+          cat > dist/PUBLIC_RELEASE_NOTES.md <<'EOF'
+          M3R-NOV-02 v1.1.0-rc1 — PUBLIC REVIEW CANDIDATE
+
+          Symmetry-Locked Alignment and Dual-Protocol Transfer Thresholds in a Periodic 3D Navier–Stokes Family
+          Alexanja Senke · Independent researcher · ORCID 0009-0005-7785-9846
+
+          This public pre-release contains a revised eight-page mathematical manuscript, its exact LaTeX source, the original independent symbolic replays, an additional rational-threshold/Sturm check, logs and SHA-256 checksums. The manuscript was reorganized following editorial comments calling for an explicit problem formulation, definitions and assessable derivations.
+
+          SCIENTIFIC CLAIM BOUNDARY: results are for one specified smooth periodic divergence-free initial-data family, local/initial in physical time. No proof of global Navier–Stokes regularity, finite-time blow-up, universal threshold, priority over all prior work, external peer review or formal proof-assistant certification is claimed. Passing symbolic checks is not independent mathematical validation.
+
+          The original public v1.0 technical note is separately archived under DOI https://doi.org/10.5281/zenodo.23063122. That DOI does NOT identify this RC1 pre-release. No new Zenodo DOI has been minted.
+
+          Immutable source commit: c1d892b3ebc81148804c58f0a88838e8a785f790.
+          GitHub Release status: PRE-RELEASE / unreviewed / open for mathematical scrutiny.
+          EOF
+
+      - name: Publish GitHub pre-release without changing the existing tag
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view v1.1.0-rc1 >/dev/null 2>&1; then
+            echo "RC_PRE_RELEASE_ALREADY_EXISTS: not overwriting"
+            exit 0
+          fi
+          gh release create v1.1.0-rc1 \
+            dist/M3R-NOV-02_v1.1.0-rc1_manuscript.pdf \
+            dist/M3R-NOV-02_v1.1.0-rc1_source.zip \
+            dist/SHA256SUMS.txt \
+            dist/threshold-check.log \
+            dist/dual-protocol.log \
+            dist/r2-theorem-line.log \
+            --verify-tag --prerelease \
+            --title "M3R-NOV-02 v1.1.0-rc1 — Unreviewed Research Candidate" \
+            --notes-file dist/PUBLIC_RELEASE_NOTES.md
+          gh release view v1.1.0-rc1 --json url,isPrerelease,tagName
