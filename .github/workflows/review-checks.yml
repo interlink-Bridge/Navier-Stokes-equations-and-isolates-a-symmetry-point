@@ -1,4 +1,5 @@
 name: M3R review checks
+
 on:
   push:
     branches:
@@ -8,10 +9,14 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: m3r-review-checks
+  cancel-in-progress: true
+
 jobs:
-  threshold-checks:
+  exact-replays:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,7 +24,56 @@ jobs:
           python-version: "3.13"
           cache: pip
           cache-dependency-path: requirements-verification.txt
-      - name: Install exact symbolic verification dependency
+      - name: Install pinned symbolic dependency
         run: python -m pip install -r requirements-verification.txt
-      - name: Check rational threshold identities and Sturm count
-        run: python verification/check_thresholds.py
+      - name: Check original full replay hashes against local RC archive
+        run: |
+          echo "bf0cf880d549eb398076aac971c28ab2aefdbe24c38db22be455fee05e72f21e  verification/replay/independent_symbolic_verification.py" | sha256sum --check
+          echo "fcc73cfeaf2e101a26a0231cd93e98e6f454f772aa03a24838fe9a2fa839cc11  verification/replay/r2_theorem_line_audit.py" | sha256sum --check
+      - name: Exact rational threshold check
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/verification
+          python verification/check_thresholds.py 2>&1 | tee build/verification/thresholds.txt
+      - name: Independent field-level dual-protocol replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          python verification/replay/independent_symbolic_verification.py 2>&1 | tee build/verification/dual-protocol.txt
+      - name: R2 theorem-line audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          python verification/replay/r2_theorem_line_audit.py 2>&1 | tee build/verification/r2-theorem-line.txt
+      - name: Preserve verification logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: m3r-rc1-exact-replay-logs
+          path: build/verification/*.txt
+          retention-days: 90
+          if-no-files-found: warn
+
+  build-manuscript:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install TeX toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends latexmk texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended lmodern poppler-utils
+      - name: Build revised manuscript
+        run: |
+          cd paper
+          latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+          test -s main.pdf
+          pdfinfo main.pdf | grep '^Pages:'
+      - name: Publish compiled review PDF as CI artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: m3r-rc1-source-built-pdf
+          path: paper/main.pdf
+          retention-days: 90
+          if-no-files-found: error
