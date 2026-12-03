@@ -1,7 +1,7 @@
 # Release Notes — M3R-NOV-02 v1.1.0-rc1
 
 **Date prepared:** 3 December 2026  
-**Status:** Review candidate; not yet approved for public release  
+**Status:** Public GitHub pre-release authorized 3 December 2026; unreviewed mathematical research candidate  
 **Prior public version:** v1.0, DOI `10.5281/zenodo.23063122`
 
 ## Purpose
@@ -22,11 +22,11 @@ This candidate reorganizes and expands the manuscript after editorial feedback i
 
 - The two symbolic replay scripts are unchanged from the archived public v1.0 release.
 - Both scripts were re-executed on 3 December 2026 using Python 3.13.5 and SymPy 1.14.0; both exited with code 0.
-- The replay outputs are included under `verification/replay/`.
+- The two replay scripts are included under `verification/replay/`. Their current execution logs are attached to the GitHub pre-release.
 - The revised LaTeX source compiled locally to an 8-page A4 PDF; cross-references resolved on the final pass.
 
 These checks cover selected symbolic identities and threshold calculations. They do not establish that every proof step is correct, do not provide formal proof-assistant verification, and do not replace independent expert review.
 
 ## Version integrity
 
-The complete prior public v1.0 package is retained unchanged under `archive/public-v1.0/`. Its DOI remains associated with that prior artifact. This candidate has no DOI and is not a new Zenodo release.
+The historical Public v1.0 PDF remains at the repository root, and its DOI continues to identify only that prior artifact. This RC1 version has no DOI and is not a new Zenodo release. The GitHub pre-release packages the tagged sources, recompiled PDF, exact replay logs, and checksums.
