@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: m3r-review-checks
+  group: m3r-review-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -77,3 +77,39 @@ jobs:
           path: paper/main.pdf
           retention-days: 90
           if-no-files-found: error
+
+  tag-verified-rc:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/review-candidate/v1.1.0-rc1'
+    needs: [exact-replays, build-manuscript]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Tag verified historical PDF commit without moving existing tags
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git ls-remote --tags --exit-code origin refs/tags/v1.0.0-public >/dev/null 2>&1; then
+            git tag -a v1.0.0-public 7fde0e265ace73deee026ae505c55b64ff9e07ed -m "Public v1.0 historical PDF; original Zenodo DOI 10.5281/zenodo.23063122"
+            git push origin refs/tags/v1.0.0-public
+          else
+            echo "Historical public tag exists; unchanged"
+          fi
+      - name: Tag this successful review candidate without creating a GitHub Release
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git ls-remote --tags --exit-code origin refs/tags/v1.1.0-rc1 >/dev/null 2>&1; then
+            echo "v1.1.0-rc1 already exists; refusing to move tag"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a v1.1.0-rc1 "$GITHUB_SHA" -m "Unreviewed M3R-NOV-02 review candidate; checks and PDF build passed; no new DOI"
+          git push origin refs/tags/v1.1.0-rc1
