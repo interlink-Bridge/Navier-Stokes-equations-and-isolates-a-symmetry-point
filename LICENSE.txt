@@ -1,0 +1,7 @@
+Copyright © 2026 Alexanja Senke. All rights reserved.
+
+This work is provided for reading, citation, research discussion, mathematical inspection, and defect reporting under applicable law.
+
+This notice does not grant a general software, patent, redistribution, commercial-use, certification, or conformity-assessment license.
+
+No formal verification or independent scientific endorsement is implied.

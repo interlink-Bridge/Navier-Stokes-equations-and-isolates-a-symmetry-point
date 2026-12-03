@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "This branch is an unreviewed candidate with no DOI. Cite the established v1.0 archive DOI for the original public note."
+title: "Symmetry-Locked Alignment and Dual-Protocol Transfer Thresholds in a Periodic 3D Navier–Stokes Family"
+version: "1.1.0-rc1"
+authors:
+  - family-names: "Senke"
+    given-names: "Alexanja"
+    orcid: "https://orcid.org/0009-0005-7785-9846"
+url: "https://github.com/interlink-Bridge/Navier-Stokes-equations-and-isolates-a-symmetry-point"
