@@ -1,8 +1,8 @@
 # M3R-NOV-02 — GitHub Review Candidate v1.1.0-rc1
 
-> **Status: public review branch; not a journal acceptance, GitHub Release, or new Zenodo version.**
+> **Status: public research preview v1.1.0-rc1, pending independent scientific review; not a journal acceptance, formal verification, or global-regularity claim.**
 >
-> This package contains an expanded and reorganized manuscript prepared after editorial feedback requesting a clearer problem statement, defined terminology, and assessable mathematical derivations. It is not peer reviewed, not proof-assistant verified, and not an independent certification of the complete argument.
+> This repository contains an expanded and reorganized manuscript prepared after editorial feedback requesting a clearer problem statement, defined terminology, and assessable mathematical derivations. It is not peer reviewed, not proof-assistant verified, and not an independent certification of the complete argument.
 
 ## Current manuscript
 
@@ -36,7 +36,7 @@ See [`CLAIM_BOUNDARY.md`](CLAIM_BOUNDARY.md) and [`VERIFICATION_STATUS.md`](VERI
 
 ## Reproducibility
 
-The GitHub branch now contains both original symbolic replay scripts, copied byte-identically from the local candidate ZIP and verified against their Git blob hashes:
+The tagged GitHub source contains both original symbolic replay scripts, copied byte-identically from the local candidate ZIP and verified against their Git blob hashes:
 
 - `verification/replay/independent_symbolic_verification.py`
 - `verification/replay/r2_theorem_line_audit.py`
@@ -54,9 +54,9 @@ This checks the explicit rational threshold formulas, their derivatives, the exa
 
 ## Version history and DOI
 
-The prior public v1.0 PDF remains at the repository root; the complete original v1.0 bundle is retained in the downloadable review-candidate package, not yet mirrored here. Its DOI `10.5281/zenodo.23063122` identifies **that earlier Public v1.0 technical note only**. This `1.1.0-rc1` review candidate has no DOI and must not be cited as though it were the archived v1.0 artifact.
+The prior public v1.0 PDF remains at the repository root; the original v1.0 bundle remains an independent historical archive. Its DOI `10.5281/zenodo.23063122` identifies **that earlier Public v1.0 technical note only**. This `1.1.0-rc1` review candidate has no DOI and must not be cited as though it were the archived v1.0 artifact.
 
-No new Zenodo record or public release has been created by preparing this package. A new version/record should be made only after author approval and the appropriate review of this candidate.
+The versioned candidate has an immutable Git tag; a GitHub **pre-release** is authorized for public scrutiny and is built from that tag. No new Zenodo record or DOI has been created. A final version or Zenodo record remains subject to separate review and explicit author approval.
 
 ## Repository structure
 
@@ -69,6 +69,6 @@ No new Zenodo record or public release has been created by preparing this packag
 - `M3R_NOV_02_Public_v1_0_DOI_23063122.pdf` — existing public v1.0 artifact on the default branch.
 - `CITATION.cff` — metadata for this candidate; no DOI assigned.
 - `VERSION_AND_DOI.md` — version/DOI separation.
-- `SHA256_MANIFEST.txt` — integrity manifest in the offline candidate ZIP, **not yet uploaded here**. GitHub commit object IDs record the branch's file contents.
+- The separate GitHub pre-release contains a SHA-256 checksum file for its compiled PDF, tagged source archive, and replay logs. Git object IDs preserve the source commit.
 
 Private correspondence, editor letters, unpublished internal M3R branches, protected master manuscripts, and exploratory artifacts are intentionally excluded.
