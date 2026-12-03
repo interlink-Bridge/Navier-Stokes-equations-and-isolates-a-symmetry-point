@@ -36,7 +36,7 @@ See [`CLAIM_BOUNDARY.md`](CLAIM_BOUNDARY.md) and [`VERIFICATION_STATUS.md`](VERI
 
 ## Reproducibility
 
-The locally prepared candidate ZIP contains two original symbolic replay scripts, not yet synchronized to this GitHub branch:
+The GitHub branch now contains both original symbolic replay scripts, copied byte-identically from the local candidate ZIP and verified against their Git blob hashes:
 
 - `verification/replay/independent_symbolic_verification.py`
 - `verification/replay/r2_theorem_line_audit.py`
@@ -50,7 +50,7 @@ python -m pip install -r requirements-verification.txt
 make verify
 ```
 
-This checks the explicit rational threshold formulas, their derivatives, the exact Sturm count and rational brackets. It does **not** reconstruct all identities from the initial velocity field. Full original replay scripts and execution logs are retained in the locally prepared ZIP. To compile the manuscript: `make pdf` (requires a TeX distribution and latexmk).
+This checks the explicit rational threshold formulas, their derivatives, the exact Sturm count and rational brackets. It does **not** reconstruct all identities from the initial velocity field. The complete original replay scripts are now versioned under `verification/replay/`. GitHub Actions executes them and saves replay outputs as run artifacts. It also compiles `paper/main.tex` and publishes the eight-page PDF as a run artifact. To compile locally: `make pdf` (LaTeX and latexmk required).
 
 ## Version history and DOI
 
@@ -61,11 +61,11 @@ No new Zenodo record or public release has been created by preparing this packag
 ## Repository structure
 
 - `paper/main.tex` — current review-candidate manuscript source.
-- `paper/main.pdf` — compiled in the locally prepared review-candidate ZIP; **not yet uploaded to this branch**.
+- `paper/main.pdf` — not stored in Git; reproducibly compiled from `paper/main.tex` by GitHub Actions and downloadable as an Actions artifact.
 - `CLAIM_BOUNDARY.md` — current review-scope claims and non-claims.
 - `VERIFICATION_STATUS.md` — what was and was not checked.
 - [`verification/check_thresholds.py`](verification/check_thresholds.py) — the new exact, executable threshold-level check.
-- `verification/replay/` — original field-level replay scripts in the locally prepared candidate ZIP; pending synchronization here.
+- `verification/replay/` — original full field-level replay scripts, byte-identical with archived public files.
 - `M3R_NOV_02_Public_v1_0_DOI_23063122.pdf` — existing public v1.0 artifact on the default branch.
 - `CITATION.cff` — metadata for this candidate; no DOI assigned.
 - `VERSION_AND_DOI.md` — version/DOI separation.

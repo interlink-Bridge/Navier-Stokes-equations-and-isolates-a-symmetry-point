@@ -32,9 +32,9 @@ Tags must reference exact commit SHAs, not branches that may move. No re-tagging
 - [x] Claim boundaries, citation and editorial context documented.
 - [x] Exact rational-threshold CI test added (this is not full mathematical verification).
 - [x] Draft PR opened, not merged.
-- [ ] All original field-level replays and compiled PDF present in PR.
-- [ ] CI for final PR head completed successfully.
-- [ ] ZIP-to-branch integrity audit and licensing review.
+- [x] Both original field-level replays restored byte-identically. The compiled PDF is produced by CI as an artifact, not committed to Git.
+- [ ] CI for final PR head completes both original replays, additional threshold check, and builds PDF artifact successfully.
+- [ ] Compare compiled CI PDF to local source; review licensing and branch content.
 - [ ] Explicit author approval for RC tag and release.
 
 **No manuscript is represented as accepted, formally verified, or a proof of global regularity.**
